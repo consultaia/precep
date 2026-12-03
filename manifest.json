@@ -1,6 +1,6 @@
 {
-  "name": "MedApoio — o plantão na palma da mão",
-  "short_name": "MedApoio",
+  "name": "PrecepDoc — o plantão na palma da mão",
+  "short_name": "PrecepDoc",
   "description": "Intubar, prescrever, evoluir e acompanhar pacientes. Adulto e pediatria.",
   "start_url": "./",
   "id": "./",

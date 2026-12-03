@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Desafio MedApoio</title>
-<meta name="description" content="Você sabe a resposta? Veja em segundos e conheça o MedApoio.">
-<meta property="og:title" content="Desafio MedApoio: você sabe a resposta?">
-<meta property="og:image" content="https://consultaia.github.io/precep/card-v2.png">
+<title>Desafio PrecepDoc</title>
+<meta name="description" content="Você sabe a resposta? Veja em segundos e conheça o PrecepDoc.">
+<meta property="og:title" content="Desafio PrecepDoc: você sabe a resposta?">
+<meta property="og:image" content="https://consultaia.github.io/precep/card-v4.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap">
@@ -39,13 +39,13 @@ h1{font-family:'Barlow Condensed',sans-serif;font-size:38px;line-height:1.05;mar
 </head>
 <body>
 <main>
-  <div class="top"><a class="logo" href="conheca.html">Med<i>Apoio</i></a><span class="tag" id="num">Desafio</span></div>
+  <div class="top"><a class="logo" href="conheca.html">Precep<i>Doc</i></a><span class="tag" id="num">Desafio</span></div>
   <h1 id="q"></h1>
   <div class="caso" id="caso"></div>
   <div class="op" id="op"></div>
   <div class="resp" id="resp"><h2 id="rt"></h2><div id="rx"></div>
     <p class="nota" id="ref"></p>
-    <a class="cta" id="cta" href="./">Testar o MedApoio 5 dias grátis</a>
+    <a class="cta" id="cta" href="./">Testar o PrecepDoc 5 dias grátis</a>
     <a class="sec" href="conheca.html">Ver tudo o que ele faz →</a>
   </div>
   <p class="nota" style="margin-top:18px">Conteúdo educativo. Confira sempre bula, diretriz e o protocolo do seu serviço.</p>
@@ -55,20 +55,20 @@ h1{font-family:'Barlow Condensed',sans-serif;font-size:38px;line-height:1.05;mar
 var D={
  dose:{t:'Dose pediátrica',q:'Você calcula isso em 10 segundos?',caso:'Criança de <b>14 kg</b> com faringite estreptocócica. Amoxicilina <b>50 mg/kg/dia</b>, de 12/12h. Suspensão de <b>250 mg/5 ml</b>.<br><br><b>Quantos ml por dose?</b>',
   op:['3,5 ml','5 ml','7 ml','14 ml'],c:2,
-  rt:'7 ml de 12/12h',rx:'<p>14 kg × 50 mg = <b>700 mg por dia</b>. Dividido em 2 tomadas: <b>350 mg por dose</b>.</p><p>Na suspensão de 250 mg/5 ml, 350 mg = <b>7 ml</b>. Por 10 dias.</p><p>No MedApoio você digita o peso e a receita sai pronta, com dose máxima e trava de idade conferidas.</p>',ref:'Base: diretrizes de faringoamigdalite estreptocócica (SBP/IDSA).'},
+  rt:'7 ml de 12/12h',rx:'<p>14 kg × 50 mg = <b>700 mg por dia</b>. Dividido em 2 tomadas: <b>350 mg por dose</b>.</p><p>Na suspensão de 250 mg/5 ml, 350 mg = <b>7 ml</b>. Por 10 dias.</p><p>No PrecepDoc você digita o peso e a receita sai pronta, com dose máxima e trava de idade conferidas.</p>',ref:'Base: diretrizes de faringoamigdalite estreptocócica (SBP/IDSA).'},
  glasgow:{t:'Escala de Glasgow',q:'Quanto dá esse Glasgow?',caso:'Paciente abre os olhos <b>só à pressão</b>, fala <b>palavras inapropriadas</b> e <b>localiza</b> o estímulo doloroso.',
   op:['8','9','10','11'],c:2,
-  rt:'Glasgow 10 (O2 V3 M5)',rx:'<p>Abertura ocular à pressão: <b>2</b>. Palavras inapropriadas: <b>3</b>. Localiza a dor: <b>5</b>.</p><p>Total: <b>10</b>. No MedApoio, Glasgow, NIHSS e outros 20 scores vêm com o que fazer com o resultado.</p>',ref:'Base: Escala de Coma de Glasgow (revisão de 2014).'},
+  rt:'Glasgow 10 (O2 V3 M5)',rx:'<p>Abertura ocular à pressão: <b>2</b>. Palavras inapropriadas: <b>3</b>. Localiza a dor: <b>5</b>.</p><p>Total: <b>10</b>. No PrecepDoc, Glasgow, NIHSS e outros 20 scores vêm com o que fazer com o resultado.</p>',ref:'Base: Escala de Coma de Glasgow (revisão de 2014).'},
  gaso:{t:'Gasometria',q:'Essa acidose está compensada?',caso:'pH <b>7,28</b> · HCO₃ <b>12</b> mEq/L · PaCO₂ <b>26</b> mmHg.',
   op:['Sim, compensação respiratória adequada','Não, tem acidose respiratória associada','Não, tem alcalose respiratória associada','É alcalose metabólica'],c:0,
-  rt:'Sim: compensada',rx:'<p>Acidose metabólica (pH e HCO₃ baixos). Pela fórmula de Winter, a PaCO₂ esperada é 1,5 × 12 + 8 = <b>26 ± 2</b>.</p><p>PaCO₂ de 26 está dentro do esperado: <b>compensação respiratória adequada</b>. O próximo passo é o anion gap.</p><p>No MedApoio você cola a gasometria e saem distúrbio, compensação, anion gap corrigido e delta-delta.</p>',ref:'Base: fórmula de Winter.'},
+  rt:'Sim: compensada',rx:'<p>Acidose metabólica (pH e HCO₃ baixos). Pela fórmula de Winter, a PaCO₂ esperada é 1,5 × 12 + 8 = <b>26 ± 2</b>.</p><p>PaCO₂ de 26 está dentro do esperado: <b>compensação respiratória adequada</b>. O próximo passo é o anion gap.</p><p>No PrecepDoc você cola a gasometria e saem distúrbio, compensação, anion gap corrigido e delta-delta.</p>',ref:'Base: fórmula de Winter.'},
  dor:{t:'Anamnese',q:'Na frente do preceptor, você lembra de todos?',caso:'O paciente diz: "doutor, estou com dor". <b>Quais características da dor você precisa perguntar?</b>',
   op:['Só onde dói e há quanto tempo','Local, intensidade e o que melhora','Os 8 atributos da dor','Depende do paciente'],c:2,
-  rt:'Os 8 atributos da dor',rx:'<p><b>1.</b> Localização · <b>2.</b> Início e duração · <b>3.</b> Caráter (aperto, queimação, pontada) · <b>4.</b> Intensidade (0 a 10) · <b>5.</b> Irradiação · <b>6.</b> Fatores de melhora e piora · <b>7.</b> Sintomas associados · <b>8.</b> Evolução e frequência.</p><p>No MedApoio a anamnese é de clicar: o roteiro inteiro aparece na tela e o texto se escreve sozinho.</p>',ref:'Base: semiologia médica.'}
+  rt:'Os 8 atributos da dor',rx:'<p><b>1.</b> Localização · <b>2.</b> Início e duração · <b>3.</b> Caráter (aperto, queimação, pontada) · <b>4.</b> Intensidade (0 a 10) · <b>5.</b> Irradiação · <b>6.</b> Fatores de melhora e piora · <b>7.</b> Sintomas associados · <b>8.</b> Evolução e frequência.</p><p>No PrecepDoc a anamnese é de clicar: o roteiro inteiro aparece na tela e o texto se escreve sozinho.</p>',ref:'Base: semiologia médica.'}
 };
 var ordem=['dor','dose','glasgow','gaso'];
 var u=new URLSearchParams(location.search),k=u.get('d');if(!D[k])k=ordem[0];var d=D[k];
-document.title='Desafio MedApoio: '+d.t;
+document.title='Desafio PrecepDoc: '+d.t;
 document.getElementById('num').textContent='Desafio · '+d.t;
 document.getElementById('q').textContent=d.q;
 document.getElementById('caso').innerHTML=d.caso;

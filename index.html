@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://jtkkqmqlydqenxwnttyi.supabase.co; connect-src 'self' https://jtkkqmqlydqenxwnttyi.supabase.co wss://jtkkqmqlydqenxwnttyi.supabase.co https://precep-pagamentos.janan-almeida.workers.dev https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MedApoio</title>
+<title>PrecepDoc</title>
 <meta name="description" content="O plantão na palma da mão: intubar, prescrever, evoluir e acompanhar pacientes. Adulto e pediatria.">
 <meta name="theme-color" content="#0F1619">
 <script>
@@ -17,22 +17,22 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MedApoio">
-<meta property="og:title" content="MedApoio — o plantão na palma da mão">
+<meta name="apple-mobile-web-app-title" content="PrecepDoc">
+<meta property="og:title" content="PrecepDoc — o plantão na palma da mão">
 <meta property="og:description" content="Intubar, prescrever, evoluir e acompanhar. Doses pelo peso, receitas e evoluções prontas para colar. 5 dias grátis.">
-<meta property="og:image" content="https://consultaia.github.io/precep/card-v3.png">
+<meta property="og:image" content="https://consultaia.github.io/precep/card-v4.png">
 <meta property="og:url" content="https://consultaia.github.io/precep/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MedApoio">
+<meta property="og:site_name" content="PrecepDoc">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image:secure_url" content="https://consultaia.github.io/precep/card-v3.png">
+<meta property="og:image:secure_url" content="https://consultaia.github.io/precep/card-v4.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="MedApoio: o plantão no seu bolso">
-<meta name="twitter:title" content="MedApoio — o plantão na palma da mão">
+<meta property="og:image:alt" content="PrecepDoc: o plantão no seu bolso">
+<meta name="twitter:title" content="PrecepDoc — o plantão na palma da mão">
 <meta name="twitter:description" content="Intubar, prescrever, evoluir e acompanhar. Doses pelo peso, receitas e evoluções prontas para colar. 5 dias grátis.">
-<meta name="twitter:image" content="https://consultaia.github.io/precep/card-v3.png">
+<meta name="twitter:image" content="https://consultaia.github.io/precep/card-v4.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -162,11 +162,11 @@ tr:last-child td{border-bottom:0}
 <body>
 
 <!-- carregando -->
-<div id="vCarregando" class="tela centro"><div class="marca"><img class="marca-i" src="icon-192.png" alt="" width="56" height="56">Med<span>Apoio</span></div><p class="lema">Abrindo…</p></div>
+<div id="vCarregando" class="tela centro"><div class="marca"><img class="marca-i" src="icon-192.png" alt="" width="56" height="56">Precep<span>Doc</span></div><p class="lema">Abrindo…</p></div>
 
 <!-- entrar / cadastrar -->
 <div id="vEntrar" class="tela" hidden>
-  <div class="marca"><img class="marca-i" src="icon-192.png" alt="" width="56" height="56">Med<span>Apoio</span></div>
+  <div class="marca"><img class="marca-i" src="icon-192.png" alt="" width="56" height="56">Precep<span>Doc</span></div>
   <p class="lema">O plantão na palma da mão. <b>Adulto e pediatria.</b></p>
   <ul class="pts">
     <li style="--c:#FFD400"><b>Intubar</b>: peso e motivo, e as doses em mg e ml.</li>
@@ -205,7 +205,7 @@ tr:last-child td{border-bottom:0}
 
 <!-- pagar -->
 <div id="vPagar" class="tela" hidden>
-  <div class="marca"><img class="marca-i" src="icon-192.png" alt="" width="56" height="56">Med<span>Apoio</span></div>
+  <div class="marca"><img class="marca-i" src="icon-192.png" alt="" width="56" height="56">Precep<span>Doc</span></div>
   <p class="lema" id="pgTitulo">Seus 5 dias grátis terminaram.</p>
   <div class="preco" id="pgPreco">R$ —<small></small></div>
   <p class="miudo" id="pgSub">Pagamento único por Pix. Liberação automática em segundos.</p>
@@ -234,7 +234,7 @@ tr:last-child td{border-bottom:0}
 <!-- admin -->
 <div id="vAdmin" class="adm" hidden>
   <header>
-    <h1>MedApoio · painel</h1>
+    <h1>PrecepDoc · painel</h1>
     <div class="linha"><button class="btn sm ghost" id="bAtualizar">Atualizar</button><button class="btn sm" id="bAbrirApp">Abrir o app</button></div>
   </header>
   <div id="admMsg" class="msg" hidden style="margin-top:10px"></div>
@@ -425,7 +425,7 @@ function abrirConta(){
     (p.admin?'<div class="msg ok">Administrador</div>':'<div class="msg">'+st+(p.status==='expirado'?' em ':' até ')+'<b>'+fmtData(p.acesso_ate)+'</b></div>')+
     (p.admin?'<button class="btn" data-a="admin">Painel do administrador</button>':(p.status!=='pago'?'<button class="btn" data-a="pagar">Assinar por Pix</button>':'<button class="btn ghost" data-a="pagar">Renovar antecipado</button>'))+
     '<div class="miudo" style="margin-top:12px">Aparência</div><div class="segt" role="group" aria-label="Tema">'+[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(function(x){return '<button data-tema="'+x[0]+'" aria-pressed="'+(temaAtual()===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
-    '<div class="miudo" style="margin-top:12px">Usar no computador</div><div class="link-pc"><input id="linkApp" readonly value="'+esc(linkApp())+'" aria-label="Endereço do MedApoio"><button class="btn sm" data-a="copiarlink">Copiar</button></div>'+
+    '<div class="miudo" style="margin-top:12px">Usar no computador</div><div class="link-pc"><input id="linkApp" readonly value="'+esc(linkApp())+'" aria-label="Endereço do PrecepDoc"><button class="btn sm" data-a="copiarlink">Copiar</button></div>'+
     '<div class="miudo" style="margin:4px 0 8px">Abra esse endereço no navegador do computador e entre com o mesmo e-mail e senha.</div>'+
     (navigator.share?'<button class="btn ghost" data-a="enviarlink">📤 Enviar o link para mim</button>':'')+
     (window.precepInstalado?'':'<button class="btn ghost" data-a="instalar">📲 Instalar o app</button>')+'<button class="btn ghost" data-a="sair">Sair da conta</button><button class="lnk" data-a="fechar">Fechar</button></div>';
@@ -436,7 +436,7 @@ function abrirConta(){
     if(a==='sair'){d.remove();sair()}
     if(a==='instalar'){d.remove();window.precepInstalar()}
     if(a==='copiarlink'){var li=$('linkApp');li.select();copiar(linkApp(),e.target,li)}
-    if(a==='enviarlink'){try{navigator.share({title:'MedApoio',text:'MedApoio: entre com o mesmo e-mail e senha.',url:linkApp()}).catch(function(){})}catch(_){}}};
+    if(a==='enviarlink'){try{navigator.share({title:'PrecepDoc',text:'PrecepDoc: entre com o mesmo e-mail e senha.',url:linkApp()}).catch(function(){})}catch(_){}}};
   var li0=d.querySelector('#linkApp');if(li0)li0.onfocus=function(){this.select()};
   abrirSheet(d);
 }
@@ -601,7 +601,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 
 /* ---------------- termos ---------------- */
 var TERMOS='<h3>Termos de uso</h3>'+
- '<p>O MedApoio é uma ferramenta de <b>apoio</b> para profissionais e estudantes da saúde. Doses, modelos de receita, textos de evolução e guias são sugestões baseadas em bulas e diretrizes, e <b>não substituem a avaliação, o julgamento e a responsabilidade do médico</b> que atende o paciente. Confira sempre dose, apresentação, alergias, gestação, função renal e interações antes de prescrever. Estudantes devem usar sob supervisão.</p>'+
+ '<p>O PrecepDoc é uma ferramenta de <b>apoio</b> para profissionais e estudantes da saúde. Doses, modelos de receita, textos de evolução e guias são sugestões baseadas em bulas e diretrizes, e <b>não substituem a avaliação, o julgamento e a responsabilidade do médico</b> que atende o paciente. Confira sempre dose, apresentação, alergias, gestação, função renal e interações antes de prescrever. Estudantes devem usar sob supervisão.</p>'+
  '<p>O acesso é pessoal e intransferível. Após os 5 dias grátis, o acesso é liberado por 1 mês (plano mensal) ou por 6 meses (plano semestral), mediante pagamento por Pix, sem renovação automática. Valores pagos não são reembolsados após o uso, salvo o previsto no Código de Defesa do Consumidor.</p>'+
  '<h3>Privacidade</h3>'+
  '<p><b>Seus dados:</b> nome, e-mail, WhatsApp e categoria, usados para criar a conta, liberar o acesso e falar com você. Para apagar a conta, use o contato abaixo.</p>'+
@@ -618,9 +618,9 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pro
 window.addEventListener('appinstalled',function(){window.precepInstalado=true;promptInstalar=null;mostraInstalar()});
 window.precepInstalar=function(){
   if(promptInstalar){promptInstalar.prompt();promptInstalar.userChoice.then(function(){promptInstalar=null});return}
-  var passos=iOS()?'<ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta, na barra do Safari).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O MedApoio abre em tela cheia, como um app.</li></ol><p class="miudo">No iPhone, use o Safari para instalar.</p>'
-    :'<ol><li>Toque no menu <b>⋮</b> do navegador.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone do MedApoio aparece junto com os seus apps.</li></ol>';
-  var d=document.createElement('div');d.className='sheet';d.innerHTML='<div role="dialog" aria-label="Instalar o app"><h3>Instalar o MedApoio</h3>'+passos+'<button class="btn" data-x>Entendi</button></div>';
+  var passos=iOS()?'<ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta, na barra do Safari).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O PrecepDoc abre em tela cheia, como um app.</li></ol><p class="miudo">No iPhone, use o Safari para instalar.</p>'
+    :'<ol><li>Toque no menu <b>⋮</b> do navegador.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone do PrecepDoc aparece junto com os seus apps.</li></ol>';
+  var d=document.createElement('div');d.className='sheet';d.innerHTML='<div role="dialog" aria-label="Instalar o app"><h3>Instalar o PrecepDoc</h3>'+passos+'<button class="btn" data-x>Entendi</button></div>';
   d.onclick=function(e){if(e.target===d||e.target.hasAttribute('data-x'))d.remove()};abrirSheet(d);
 };
 document.addEventListener('click',function(e){if(e.target.closest('[data-instalar]'))window.precepInstalar()});
