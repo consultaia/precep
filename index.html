@@ -193,7 +193,7 @@ tr:last-child td{border-bottom:0}
     <label class="aceite"><input type="checkbox" id="cTermos" required> <span>Li e aceito os <button type="button" class="lnk" id="verTermos">Termos de uso e a Política de privacidade</button>.</span></label>
     <button class="btn" id="bCad">Começar 5 dias grátis</button>
     <p class="miudo">Depois dos 5 dias grátis: <b>R$ 14,90 por mês</b> (cartão ou Pix) ou <b>R$ 69,90 por 6 meses</b> (Pix). Nada é cobrado sem você escolher.</p>
-    <button type="button" class="btn ghost instalar" data-instalar hidden>📲 Instalar o app no celular</button>
+    <button type="button" class="btn ghost instalar" data-instalar hidden>Instalar o app no celular</button>
   </form>
   <form id="fEnt" hidden autocomplete="on">
     <div class="f"><label for="eEmail">E-mail</label><input id="eEmail" type="email" required autocomplete="email"></div>
@@ -443,7 +443,7 @@ function abrirConta(){
     '<div class="miudo" style="margin-top:12px">Usar no computador</div><div class="link-pc"><input id="linkApp" readonly value="'+esc(linkApp())+'" aria-label="Endereço do PrecepDoc"><button class="btn sm" data-a="copiarlink">Copiar</button></div>'+
     '<div class="miudo" style="margin:4px 0 8px">Abra esse endereço no navegador do computador e entre com o mesmo e-mail e senha.</div>'+
     (navigator.share?'<button class="btn ghost" data-a="enviarlink">📤 Enviar o link para mim</button>':'')+
-    (window.precepInstalado?'':'<button class="btn ghost" data-a="instalar">📲 Instalar o app</button>')+'<button class="btn ghost" data-a="sair">Sair da conta</button><button class="lnk" data-a="fechar">Fechar</button></div>';
+    (window.precepInstalado?'':'<button class="btn ghost" data-a="instalar">Instalar o app</button>')+'<button class="btn ghost" data-a="sair">Sair da conta</button><button class="lnk" data-a="fechar">Fechar</button></div>';
   d.onclick=function(e){var a=e.target.dataset&&e.target.dataset.a;if(e.target===d||a==='fechar'){d.remove();return}
     var tm=e.target.dataset&&e.target.dataset.tema;if(tm){aplicarTema(tm);Array.prototype.forEach.call(d.querySelectorAll('[data-tema]'),function(x){x.setAttribute('aria-pressed',x.dataset.tema===tm)});return}
     if(a==='admin'){d.remove();location.hash='admin';abrirAdmin()}
@@ -674,19 +674,21 @@ document.addEventListener('click',function(e){if(e.target.id==='verTermos'){var 
 /* ---------------- instalar (PWA) ---------------- */
 var promptInstalar=null;
 window.precepInstalado=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function noApp(){return /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|LinkedInApp|TikTok|Snapchat|; wv\)/i.test(navigator.userAgent)}
 function iOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function mostraInstalar(){Array.prototype.forEach.call(document.querySelectorAll('[data-instalar]'),function(b){b.hidden=window.precepInstalado})}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptInstalar=e;mostraInstalar()});
 window.addEventListener('appinstalled',function(){window.precepInstalado=true;promptInstalar=null;mostraInstalar()});
 window.precepInstalar=function(){
   if(promptInstalar){promptInstalar.prompt();promptInstalar.userChoice.then(function(){promptInstalar=null});return}
-  var passos=iOS()?'<ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta, na barra do Safari).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O PrecepDoc abre em tela cheia, como um app.</li></ol><p class="miudo">No iPhone, use o Safari para instalar.</p>'
+  var passos=noApp()?'<p>Você abriu o PrecepDoc dentro de outro app (WhatsApp, Instagram…), que não deixa instalar.</p><ol><li>Toque no menu <b>⋮</b> ou <b>…</b> no canto da tela.</li><li>Escolha <b>Abrir no navegador</b> ('+(iOS()?'Safari':'Chrome')+').</li><li>Lá, toque em <b>Instalar o app</b> de novo.</li></ol>'
+    :iOS()?'<ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta, na barra do Safari).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O PrecepDoc abre em tela cheia, como um app.</li></ol><p class="miudo">No iPhone, use o Safari para instalar.</p>'
     :'<ol><li>Toque no menu <b>⋮</b> do navegador.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone do PrecepDoc aparece junto com os seus apps.</li></ol>';
   var d=document.createElement('div');d.className='sheet';d.innerHTML='<div role="dialog" aria-label="Instalar o app"><h3>Instalar o PrecepDoc</h3>'+passos+'<button class="btn" data-x>Entendi</button></div>';
   d.onclick=function(e){if(e.target===d||e.target.hasAttribute('data-x'))d.remove()};abrirSheet(d);
 };
 document.addEventListener('click',function(e){if(e.target.closest('[data-instalar]'))window.precepInstalar()});
-if(!window.precepInstalado&&iOS())setTimeout(mostraInstalar,0);
+if(!window.precepInstalado)setTimeout(mostraInstalar,0);
 window.__PRECEP={S:S,boot:boot};
 boot();
 })();
