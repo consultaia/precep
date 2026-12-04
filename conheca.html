@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PrecepDoc — plantão, ambulatório e ambulância</title>
 <meta name="description" content="Dose pelo peso, receita pronta, evolução gerada e prontuário organizado. Para plantão, ambulatório e ambulância. 5 dias grátis, sem cartão.">
-<meta name="theme-color" content="#0F1619">
+<meta name="theme-color" content="#F3F6F7">
 <meta property="og:title" content="PrecepDoc: o plantão inteiro no seu bolso">
 <meta property="og:description" content="Dose pelo peso, receita pronta, evolução em toques, PCR e protocolos guiados de emergência, adulto e criança. 5 dias grátis, depois a partir de R$ 14,90 por mês.">
 <meta property="og:image" content="https://consultaia.github.io/precep/card-v5.png">
@@ -29,21 +29,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{
-  --bg:#0F1619; --surface:#172126; --surface2:#1E2A30; --line:#2A3A40;
-  --fg:#E8EEF0; --muted:#93A4AA; --accent:#6FD3D8; --on-accent:#062326; --glow:rgba(111,211,216,.16);
-  --c-i:#FFD400; --c-p:#36B37E; --c-e:#3FA9F5; --c-a:#B387E6; --c-g:#FF8A3D; --c-r:#FF5C6C;
+  --bg:#F3F6F7; --surface:#FFFFFF; --surface2:#EAF0F2; --line:#D3DDE0;
+  --fg:#0F1619; --muted:#55666C; --accent:#0E7C83; --on-accent:#FFFFFF; --glow:rgba(14,124,131,.10);
+  --c-i:#B8960A; --c-p:#1F8A5B; --c-e:#1F7FC4; --c-a:#7A4FB8; --c-g:#C9601C; --c-r:#D33A4A;
   --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-num:"Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
-  --bg:#F3F6F7; --surface:#FFFFFF; --surface2:#EAF0F2; --line:#D3DDE0;
-  --fg:#0F1619; --muted:#55666C; --accent:#0E7C83; --on-accent:#FFFFFF; --glow:rgba(14,124,131,.10);
-  --c-i:#B8960A; --c-p:#1F8A5B; --c-e:#1F7FC4; --c-a:#7A4FB8; --c-g:#C9601C; --c-r:#D33A4A; color-scheme:light } }
-:root[data-theme="light"]{
-  --bg:#F3F6F7; --surface:#FFFFFF; --surface2:#EAF0F2; --line:#D3DDE0;
-  --fg:#0F1619; --muted:#55666C; --accent:#0E7C83; --on-accent:#FFFFFF; --glow:rgba(14,124,131,.10);
-  --c-i:#B8960A; --c-p:#1F8A5B; --c-e:#1F7FC4; --c-a:#7A4FB8; --c-g:#C9601C; --c-r:#D33A4A; color-scheme:light }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
