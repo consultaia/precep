@@ -25,49 +25,51 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{
-  --bg:#F3F6F7; --surface:#FFFFFF; --surface2:#EAF0F2; --line:#D3DDE0;
-  --fg:#0F1619; --muted:#55666C; --accent:#0E7C83; --on-accent:#FFFFFF; --glow:rgba(14,124,131,.10);
+  --bg:#F5F7F8; --surface:#FFFFFF; --surface2:#F1F5F6; --line:#E1E7EA;
+  --fg:#0F1619; --muted:#5B6B71; --accent:#0A747B; --on-accent:#FFFFFF; --glow:rgba(10,116,123,.10);
+  --sh-1:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.04); --sh-2:0 2px 4px rgba(16,24,40,.06),0 10px 24px rgba(16,24,40,.08);
   --c-i:#B8960A; --c-p:#1F8A5B; --c-e:#1F7FC4; --c-a:#7A4FB8; --c-g:#C9601C; --c-r:#D33A4A;
-  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-num:"Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --f-num:"Inter","SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"cv11","ss01"}
+.ico{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.2em}
 a{color:var(--accent)}
 .w{max-width:1040px;margin:0 auto;padding:0 16px}
 header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
 header.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
-.marca{font-family:var(--f-num);font-weight:700;font-size:30px;letter-spacing:-.01em;text-decoration:none;color:var(--fg)}
+.marca{display:flex;align-items:center;font-weight:700;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--fg)}
 .marca span{color:var(--accent)}
 .navr{display:flex;gap:8px;align-items:center}
-.lnk{font-size:15px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
-.cta-s{font-size:15px;font-weight:700;background:var(--accent);color:var(--on-accent);text-decoration:none;border-radius:999px;padding:8px 16px;white-space:nowrap}
+.lnk{font-size:15px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;white-space:nowrap;background:var(--surface)}
+.cta-s{font-size:15px;font-weight:700;background:var(--accent);color:var(--on-accent);text-decoration:none;border-radius:10px;padding:9px 16px;white-space:nowrap}
 @media (max-width:420px){.lnk{display:none}}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:18px;text-decoration:none;border-radius:14px;padding:16px 26px;min-height:56px;box-shadow:0 8px 24px var(--glow)}
-.cta.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:16px;text-decoration:none;border-radius:12px;padding:14px 24px;min-height:52px;box-shadow:var(--sh-1)}
+.cta.ghost{background:var(--surface);color:var(--accent);border:1px solid var(--line)}
+@media (max-width:600px){.ctas .cta{flex:1 1 100%}}
 .cta:focus-visible,.lnk:focus-visible,.cta-s:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .nota{font-size:14px;color:var(--muted);margin-top:10px}
 /* hero */
 .hero{display:grid;gap:36px;padding:28px 0 44px;align-items:center}
 @media (min-width:860px){.hero{grid-template-columns:1.05fr .95fr;padding:56px 0 72px}}
-.kicker{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--accent);background:var(--glow);border-radius:999px;padding:6px 12px;margin-bottom:14px}
-h1{font-family:var(--f-num);font-weight:700;font-size:clamp(44px,8.6vw,74px);line-height:.98;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--accent);background:var(--glow);border-radius:8px;padding:6px 10px;margin-bottom:16px}
+h1{font-weight:700;font-size:clamp(32px,6.4vw,54px);line-height:1.1;margin:0 0 14px;letter-spacing:-.025em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent)}
-.sub{font-size:19px;color:var(--muted);margin:0 0 24px;max-width:33em}
+.sub{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:33em}
 .areas3{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
-.areas3 li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px;font-weight:700}
+.areas3 li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;box-shadow:var(--sh-1)}
+.areas3 .ico{color:var(--accent)}
 /* phone */
-.fone{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:14px;max-width:370px;width:100%;justify-self:center;box-shadow:0 30px 70px rgba(0,0,0,.30),0 0 0 8px var(--surface2);position:relative}
+.fone{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:14px;max-width:370px;width:100%;justify-self:center;box-shadow:0 24px 60px rgba(16,24,40,.14),0 0 0 8px #E9EEF0;position:relative}
 .fone-top{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
-.fone-top b{font-family:var(--f-num);font-size:22px}.fone-top b span{color:var(--accent)}
+.fone-top b{font-size:17px;letter-spacing:-.02em}.fone-top b span{color:var(--accent)}
 .fone-tabs{display:flex;gap:4px;background:var(--surface2);border-radius:999px;padding:3px}
 .fone-tabs button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer}
 .fone-tabs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
@@ -76,8 +78,8 @@ h1 em{font-style:normal;color:var(--accent)}
 .tl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:10px 0 6px}
 .bx{background:var(--surface2);border-radius:14px;padding:10px 12px;margin-top:8px;position:relative}
 .bx.k{padding-left:18px}.bx.k::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:14px 0 0 14px;background:var(--k)}
-.bx h4{margin:0;font-size:15px}.bx .m{font-size:12px;color:var(--muted)}
-.bx .v{font-family:var(--f-num);font-weight:700;font-size:25px;line-height:1.1}.bx .v span{color:var(--accent);margin-left:8px}
+.bx h4{margin:0;font-size:15px;display:flex;align-items:center;gap:6px}.bx h4 .ico{color:var(--accent)}.bx .m{font-size:12px;color:var(--muted)}
+.bx .v{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.1}.bx .v span{color:var(--accent);margin-left:8px}
 .txt{font-size:12.5px;line-height:1.45;color:var(--fg);white-space:pre-line;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface2);border-radius:12px;padding:10px 12px;margin-top:8px}
 .chipz{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.chipz span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--surface)}
 .chipz span.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -90,40 +92,41 @@ h1 em{font-style:normal;color:var(--accent)}
 /* numbers */
 .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:8px 0 40px}
 @media (min-width:760px){.nums{grid-template-columns:repeat(4,1fr)}}
-.num{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
-.num b{display:block;font-family:var(--f-num);font-size:44px;line-height:1;color:var(--accent)}
-.num span{font-size:15px;color:var(--muted)}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh-1)}
+.num b{display:block;font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--accent);margin-bottom:4px}
+.num span{font-size:14px;color:var(--muted)}
 section{padding:52px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-h2{font-family:var(--f-num);font-weight:700;font-size:clamp(32px,5.4vw,48px);line-height:1.02;margin:0 0 14px;text-wrap:balance}
-.lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:40em}
+.eyebrow{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 6px}
+h2{font-weight:700;font-size:clamp(25px,4.2vw,36px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:16.5px;color:var(--muted);margin:0 0 24px;max-width:40em}
 /* area switcher */
-.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:18px;max-width:560px}
-.seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:16px;padding:11px 6px;border-radius:12px;cursor:pointer}
+.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--sh-1);margin-bottom:18px;max-width:560px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:15px;padding:10px 6px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .seg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 .painel{display:none;gap:22px;align-items:start}.painel.on{display:grid;animation:entra .3s ease}
 @media (min-width:860px){.painel.on{grid-template-columns:1fr}.painel .feats{grid-template-columns:1fr 1fr}.painel .quote{order:-1}}
 .feats{display:grid;gap:10px}
-.feat{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
-.feat .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--surface2)}
-.feat h3{margin:0 0 2px;font-size:17px}.feat p{margin:0;color:var(--muted);font-size:15.5px}
-.quote{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
-.quote h4{margin:0 0 6px;font-family:var(--f-num);font-size:22px}
+.feat{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--sh-1)}
+.feat .ic{flex:0 0 40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--glow);color:var(--accent)}
+.feat h3{margin:0 0 2px;font-size:16px}.feat p{margin:0;color:var(--muted);font-size:15px}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh-1)}
+.quote h4{margin:0 0 6px;font-size:17px}
 /* demos */
-.demo{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh-1)}
+.dh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:18px}.dh .ico{color:var(--accent)}
 .dgrid{display:grid;gap:16px}@media (min-width:860px){.dgrid{grid-template-columns:1fr 1fr}}
-.dpt label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.dpt input{width:140px;background:var(--surface2);border:2px solid var(--accent);border-radius:10px;padding:8px 12px;font-family:var(--f-num);font-size:30px;font-weight:700;color:var(--fg)}
+.dpt label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.dpt input{width:140px;background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:8px 12px;font-family:var(--f-num);font-size:22px;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
 .dseg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.dseg button,.fala{border:1px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;font-family:var(--f-body);cursor:pointer;text-align:left}
+.dseg button,.fala{border:1px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;font-family:var(--f-body);cursor:pointer;text-align:left}
 .dseg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .dr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;padding:10px 0 10px 14px;border-top:1px solid var(--line);position:relative}
 .dr::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:3px;background:var(--k)}
-.dr b{font-size:17px}.dr .v{font-family:var(--f-num);font-weight:700;font-size:24px;text-align:right}.dr .v span{color:var(--accent);margin-left:8px}
+.dr b{font-size:16px}.dr .v{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;text-align:right}.dr .v span{color:var(--accent);margin-left:8px}
 .dr small{grid-column:1/-1;color:var(--muted);font-size:14px}
 .falas{display:grid;gap:8px;margin:10px 0}
 .fala{border-radius:14px;font-weight:400;font-size:15px;display:flex;gap:10px;align-items:flex-start}
-.fala::before{content:"🎙️"}.fala[disabled]{opacity:.45;cursor:default}
+.fala::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='9' y='2.5' width='6' height='11.5' rx='3'/%3E%3Cpath d='M5 10.5v.5a7 7 0 0 0 14 0v-.5M12 18v3.5M8.5 21.5h7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='9' y='2.5' width='6' height='11.5' rx='3'/%3E%3Cpath d='M5 10.5v.5a7 7 0 0 0 14 0v-.5M12 18v3.5M8.5 21.5h7'/%3E%3C/svg%3E") center/contain no-repeat}.fala[disabled]{opacity:.45;cursor:default}
 .reg{font-size:13.5px;line-height:1.5;white-space:pre-line;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface2);border-radius:12px;padding:12px;min-height:220px;margin:0}
 .reg mark{background:var(--glow);color:inherit;border-radius:4px;padding:0 2px;animation:entra .5s ease}
 .falta{font-size:14px;color:var(--muted);margin:8px 0 0}.falta b{color:var(--fg)}
@@ -131,28 +134,29 @@ h2{font-family:var(--f-num);font-weight:700;font-size:clamp(32px,5.4vw,48px);lin
 .grid{display:grid;gap:12px}
 @media (min-width:640px){.grid.g2{grid-template-columns:1fr 1fr}}
 @media (min-width:900px){.grid.g3{grid-template-columns:1fr 1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 22px;position:relative}
-.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:16px 0 0 16px;background:var(--k,var(--accent))}
-.card h3{margin:0 0 4px;font-family:var(--f-num);font-size:24px;font-weight:700}
-.card p{margin:0;color:var(--muted);font-size:16px}
-.card .pq{color:var(--fg);font-family:var(--f-num);font-weight:700;font-size:23px;line-height:1.15;margin:0 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;box-shadow:var(--sh-1)}
+.card .ic{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;flex:0 0 36px;color:var(--k,var(--accent));background:color-mix(in srgb,var(--k,var(--accent)) 12%,transparent)}.card .ic .ico{width:20px;height:20px}
+.card h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .pq{color:var(--fg);font-weight:700;font-size:16.5px;line-height:1.3;margin:0 0 6px}
+
 .quem{display:flex;flex-wrap:wrap;gap:8px}
-.quem span{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:var(--surface);font-weight:700}
+.quem span{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--surface);font-weight:600;font-size:15px;box-shadow:var(--sh-1)}
 /* price */
-.preco{display:grid;gap:22px;align-items:center;background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:22px;padding:22px}
+.preco{display:grid;gap:22px;align-items:center;background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh-1)}
 @media (min-width:780px){.preco{grid-template-columns:1fr 1fr;padding:32px}}
-.valor{font-family:var(--f-num);font-weight:700;font-size:72px;line-height:1}
-.valor small{font-size:22px;color:var(--muted);font-weight:600;margin-left:6px}
+.valor{font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.valor small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
 .planos{display:grid;gap:10px;margin:6px 0 18px}@media (min-width:480px){.planos{grid-template-columns:1fr 1fr}}
-.pl{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}.pl.on{border:2px solid var(--accent)}
-.pl b{font-size:16px}.pl .valor{font-size:46px;margin-top:2px}.pl .valor small{font-size:16px}
-.selo{position:absolute;top:-11px;right:12px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.pl{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}.pl.on{border:2px solid var(--accent)}
+.pl b{font-size:15px}.pl .valor{font-size:32px;margin-top:4px}.pl .valor small{font-size:14px}
+.selo{position:absolute;top:-11px;right:12px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px}
 .pmes{font-size:18px;margin:4px 0 16px}.pmes b{color:var(--accent)}
 ul.ok{list-style:none;padding:0;margin:0}
 ul.ok li{padding:6px 0 6px 28px;position:relative}
 ul.ok li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:8px}
-details summary{font-weight:700;padding:14px 0;cursor:pointer}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:8px;box-shadow:var(--sh-1)}
+details summary{font-weight:600;padding:14px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}details summary::-webkit-details-marker{display:none}details summary::after{content:"+";color:var(--accent);font-weight:400;font-size:22px;line-height:1}details[open] summary::after{content:"−"}
 details p{margin:0 0 14px;color:var(--muted)}
 .final{text-align:center;padding:64px 0}
 .final .ctas{justify-content:center}
@@ -175,7 +179,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <h1>O plantão inteiro <em>no seu bolso.</em></h1>
       <p class="sub">Dose pelo peso, receita pronta, evolução gerada em toques e o prontuário do paciente organizado. Do leito de UTI à consulta na UBS e à ambulância.</p>
       <ul class="areas3" aria-label="Áreas">
-        <li>🛏️ Plantão</li><li>🩺 Ambulatório</li><li>🚑 Ambulância</li><li>💊 Prescrever</li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V5"/><path d="M3 15h18v4"/><path d="M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>Plantão</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3H5v5a4 4 0 0 0 8 0V3h-1"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/></svg>Ambulatório</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 17V6h11v11"/><path d="M13 9h4.5L21 13v4h-1.5"/><path d="M13 17h-3"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path d="M7.5 8.5v4M5.5 10.5h4"/></svg>Ambulância</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="m8.5 8.5 7 7"/></svg>Prescrever</li>
       </ul>
       <div class="ctas"><a class="cta" href="./" data-cta>Começar 5 dias grátis</a><a class="cta ghost" href="#demo">Ver funcionando</a></div>
       <p class="nota">Sem cartão para testar. Depois, a partir de R$ 11,65 por mês: Pix ou cartão, sem fidelidade.</p>
@@ -198,7 +202,7 @@ O: PA 102x64 (nora 0,12 mcg/kg/min), FC 98.
 P/F 210 · Lactato 3,4 ↑ · Cr 1,8 ↑
 ATB: meropeném D4/7, vanco D2.
 CD: reavaliar volemia; ajustar vanco pelo nível…</div>
-        <div class="bx" style="margin-top:10px"><h4>✨ Olhar da infectologia</h4><div class="m">Tutor com IA sugere o que conferir: cultura, nível de vanco, desescalonar.</div></div>
+        <div class="bx" style="margin-top:10px"><h4><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></svg>Olhar da infectologia</h4><div class="m">Tutor com IA sugere o que conferir: cultura, nível de vanco, desescalonar.</div></div>
       </div>
 
       <div class="tela" data-t="1">
@@ -214,7 +218,7 @@ MOTIVO: AVC
 QUEIXA: hemiparesia D e afasia, início há 1 h.
 ANTECEDENTES: HAS, FA, varfarina.
 SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
-        <div class="recb"><div><b>Gravando…</b>“saímos da cena onze e cinco”</div><i aria-hidden="true">⏹</i></div>
+        <div class="recb"><div><b>Gravando…</b>“saímos da cena onze e cinco”</div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></i></div>
       </div>
 
       <div class="tela" data-t="2">
@@ -240,41 +244,41 @@ SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
     <h2>Onde você estiver atendendo, ele se adapta.</h2>
     <p class="lead">Cada área tem o próprio fluxo, do jeito que o atendimento acontece. Tudo fica salvo na sua conta: começa no celular e termina no computador.</p>
     <div class="seg" role="tablist" aria-label="Áreas">
-      <button role="tab" aria-selected="true" data-area="plt" id="tb-plt" aria-controls="pn-plt">🛏️ Plantão</button>
-      <button role="tab" aria-selected="false" data-area="amb" id="tb-amb" aria-controls="pn-amb">🩺 Ambulatório</button>
-      <button role="tab" aria-selected="false" data-area="aph" id="tb-aph" aria-controls="pn-aph">🚑 Ambulância</button>
+      <button role="tab" aria-selected="true" data-area="plt" id="tb-plt" aria-controls="pn-plt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V5"/><path d="M3 15h18v4"/><path d="M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>Plantão</button>
+      <button role="tab" aria-selected="false" data-area="amb" id="tb-amb" aria-controls="pn-amb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3H5v5a4 4 0 0 0 8 0V3h-1"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/></svg>Ambulatório</button>
+      <button role="tab" aria-selected="false" data-area="aph" id="tb-aph" aria-controls="pn-aph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 17V6h11v11"/><path d="M13 9h4.5L21 13v4h-1.5"/><path d="M13 17h-3"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path d="M7.5 8.5v4M5.5 10.5h4"/></svg>Ambulância</button>
     </div>
 
     <div class="painel on" id="pn-plt" role="tabpanel" aria-labelledby="tb-plt">
       <div class="feats">
-        <div class="feat"><div class="ic">📥</div><div><h3>Cole a evolução de ontem</h3><p>O leito se monta sozinho: problemas, antibióticos, dispositivos, exames e condutas, cada um no seu lugar.</p></div></div>
-        <div class="feat"><div class="ic">🧪</div><div><h3>Laboratório vira tabela</h3><p>Cole o laudo ou a tabela do sistema. Saem a série por data, as setas de piora e o que mudou desde ontem.</p></div></div>
-        <div class="feat"><div class="ic">📝</div><div><h3>Evolução pronta, corrida ou por sistemas</h3><p>Com antibiótico e dia de uso, dispositivos, pontos de atenção e o que ainda falta preencher.</p></div></div>
-        <div class="feat"><div class="ic">👥</div><div><h3>Passagem de plantão e equipe</h3><p>Panorama dos leitos numa tabela, modo passagem e pastas compartilhadas por código com quem divide o plantão.</p></div></div>
-        <div class="feat"><div class="ic">🗂️</div><div><h3>Resumo clínico em um toque</h3><p>Diagnósticos, antibióticos, dispositivos, exames e pendências do paciente numa tela só, pronta para copiar.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div><div><h3>Cole a evolução de ontem</h3><p>O leito se monta sozinho: problemas, antibióticos, dispositivos, exames e condutas, cada um no seu lugar.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9V3"/><path d="M7 15h10"/></svg></div><div><h3>Laboratório vira tabela</h3><p>Cole o laudo ou a tabela do sistema. Saem a série por data, as setas de piora e o que mudou desde ontem.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L13 13.8l-4 1 1-4z"/></svg></div><div><h3>Evolução pronta, corrida ou por sistemas</h3><p>Com antibiótico e dia de uso, dispositivos, pontos de atenção e o que ainda falta preencher.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-3.5-5.8"/></svg></div><div><h3>Passagem de plantão e equipe</h3><p>Panorama dos leitos numa tabela, modo passagem e pastas compartilhadas por código com quem divide o plantão.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><h3>Resumo clínico em um toque</h3><p>Diagnósticos, antibióticos, dispositivos, exames e pendências do paciente numa tela só, pronta para copiar.</p></div></div>
       </div>
       <div class="quote"><h4>Sem copiar e colar de cinco abas</h4><p class="lead" style="font-size:16px;margin:0">Linha do tempo automática, gasometria com P/F, culturas com dias em andamento e SOFA. Alta, atestado e relatórios saem do mesmo leito.</p></div>
     </div>
 
     <div class="painel" id="pn-amb" role="tabpanel" aria-labelledby="tb-amb">
       <div class="feats">
-        <div class="feat"><div class="ic">👆</div><div><h3>Anamnese de clicar</h3><p>Antecedentes, história familiar por parente, hábitos com minutos por semana e exame físico por aparelho. Toque e o texto se escreve.</p></div></div>
-        <div class="feat"><div class="ic">💊</div><div><h3>Medicações em uso em dois toques</h3><p>Losartana 50 mg 12/12h, metformina, estatinas e mais 80 remédios. Insulina em UI por horário, com as vezes por dia calculadas.</p></div></div>
-        <div class="feat"><div class="ic">🧭</div><div><h3>Hipóteses sugeridas, que você edita</h3><p>PA, IMC, glicemia, HbA1c, TFG e TSH viram hipóteses e condutas sugeridas, com link para o protocolo.</p></div></div>
-        <div class="feat"><div class="ic">🖨️</div><div><h3>Receita pronta para imprimir</h3><p>As medicações em uso viram receita com a sua logo ou a da sua instituição. Controle especial sai em duas vias.</p></div></div>
-        <div class="feat"><div class="ic">🧪</div><div><h3>Exames em combos</h3><p>Perfil hepático, função renal, check-up ou os seus combos, num toque. A requisição sai no padrão SESAB, três por folha.</p></div></div>
-        <div class="feat"><div class="ic">📑</div><div><h3>APAC já preenchida</h3><p>Exame que precisa de APAC abre o formulário com os dados da consulta e uma justificativa pronta, que você edita.</p></div></div>
-        <div class="feat"><div class="ic">📄</div><div><h3>Papelada pronta</h3><p>Atestado, comparecimento, eletroneuromiografia, INSS, fraldas, cama, fisioterapia e CEPRED, com os dados da consulta.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 15a1.6 1.6 0 0 1 2.6-1.8L9 15"/></svg></div><div><h3>Anamnese de clicar</h3><p>Antecedentes, história familiar por parente, hábitos com minutos por semana e exame físico por aparelho. Toque e o texto se escreve.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="m8.5 8.5 7 7"/></svg></div><div><h3>Medicações em uso em dois toques</h3><p>Losartana 50 mg 12/12h, metformina, estatinas e mais 80 remédios. Insulina em UI por horário, com as vezes por dia calculadas.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><div><h3>Hipóteses sugeridas, que você edita</h3><p>PA, IMC, glicemia, HbA1c, TFG e TSH viram hipóteses e condutas sugeridas, com link para o protocolo.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></div><div><h3>Receita pronta para imprimir</h3><p>As medicações em uso viram receita com a sua logo ou a da sua instituição. Controle especial sai em duas vias.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9V3"/><path d="M7 15h10"/></svg></div><div><h3>Exames em combos</h3><p>Perfil hepático, função renal, check-up ou os seus combos, num toque. A requisição sai no padrão SESAB, três por folha.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><div><h3>APAC já preenchida</h3><p>Exame que precisa de APAC abre o formulário com os dados da consulta e uma justificativa pronta, que você edita.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><div><h3>Papelada pronta</h3><p>Atestado, comparecimento, eletroneuromiografia, INSS, fraldas, cama, fisioterapia e CEPRED, com os dados da consulta.</p></div></div>
       </div>
       <div class="quote"><h4>Consulta de cima para baixo</h4><p class="lead" style="font-size:16px;margin:0">Identificação, anamnese, exame, exames, hipóteses, conduta e impressos, na ordem do atendimento. No fim, o texto completo para colar no prontuário e os papéis prontos para entregar.</p></div>
     </div>
 
     <div class="painel" id="pn-aph" role="tabpanel" aria-labelledby="tb-aph">
       <div class="feats">
-        <div class="feat"><div class="ic">🎙️</div><div><h3>Um botão para gravar</h3><p>Fale a cada momento da ocorrência. Cada gravação atualiza o registro, sem digitar com a ambulância em movimento.</p></div></div>
-        <div class="feat"><div class="ic">⏱️</div><div><h3>Linha do tempo automática</h3><p>Procedimentos, medicações, aferições e chegadas entram com a hora. Descrições completam o campo certo.</p></div></div>
-        <div class="feat"><div class="ic">✅</div><div><h3>O que falta, na tela</h3><p>“Falta: Glasgow, glicemia, destino.” A lista diminui conforme você fala.</p></div></div>
-        <div class="feat"><div class="ic">💻</div><div><h3>Pronto ao chegar na base</h3><p>XABCDE, sinais seriados, procedimentos e destino num registro só, já salvo na sua conta.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 10.5v.5a7 7 0 0 0 14 0v-.5M12 18v3.5M8.5 21.5h7"/></svg></div><div><h3>Um botão para gravar</h3><p>Fale a cada momento da ocorrência. Cada gravação atualiza o registro, sem digitar com a ambulância em movimento.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Linha do tempo automática</h3><p>Procedimentos, medicações, aferições e chegadas entram com a hora. Descrições completam o campo certo.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><div><h3>O que falta, na tela</h3><p>“Falta: Glasgow, glicemia, destino.” A lista diminui conforme você fala.</p></div></div>
+        <div class="feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><h3>Pronto ao chegar na base</h3><p>XABCDE, sinais seriados, procedimentos e destino num registro só, já salvo na sua conta.</p></div></div>
       </div>
       <div class="quote"><h4>Teste logo abaixo</h4><p class="lead" style="font-size:16px;margin:0">A simulação mostra como as falas viram registro. No app, quem organiza é a IA.</p></div>
     </div>
@@ -285,14 +289,14 @@ SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
     <h2>Veja na prática antes de criar a conta.</h2>
     <div class="dgrid">
       <div class="demo">
-        <h3 style="margin:0 0 10px;font-size:20px">⚡ Intubação pelo peso</h3>
+        <h3 class="dh"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Intubação pelo peso</h3>
         <div class="dpt"><label for="dPeso">Peso (kg)</label><input id="dPeso" inputmode="decimal" value="70" autocomplete="off"></div>
         <div class="dseg" role="group" aria-label="Cenário"><button data-dc="padrao" aria-pressed="true">Padrão</button><button data-dc="choque" aria-pressed="false">Choque</button><button data-dc="bronco" aria-pressed="false">Broncoespasmo</button></div>
         <div id="dRes" aria-live="polite"></div>
         <p class="nota">Demonstração com o peso total. No app, as doses se ajustam ao peso ideal ou magro no obeso, a 10 condições clínicas e à criança.</p>
       </div>
       <div class="demo">
-        <h3 style="margin:0 0 4px;font-size:20px">🚑 Gravação na ambulância</h3>
+        <h3 class="dh"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 17V6h11v11"/><path d="M13 9h4.5L21 13v4h-1.5"/><path d="M13 17h-3"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path d="M7.5 8.5v4M5.5 10.5h4"/></svg>Gravação na ambulância</h3>
         <p class="nota" style="margin:0 0 6px">Toque nas falas, na ordem, e veja o registro se montar (simulação).</p>
         <div class="falas" id="falas"></div>
         <pre class="reg" id="reg" aria-live="polite"></pre>
@@ -319,12 +323,12 @@ SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
     <p class="eyebrow">Emergência passo a passo</p>
     <h2>Protocolos que andam com você, do primeiro minuto ao registro.</h2>
     <div class="grid g3">
-      <div class="card" style="--k:var(--c-r)"><h3>❤️ PCR com o próximo passo</h3><p>Cronômetro de ciclos, choque, adrenalina e amiodarona na hora certa (ACLS e PALS), com doses pelo peso na criança e cuidados pós-PCR.</p></div>
-      <div class="card" style="--k:var(--c-e)"><h3>🧭 9 protocolos guiados</h3><p>Sepse, CAD, SCA, AVC, anafilaxia, estado de mal epiléptico, asma, hipercalemia e violência sexual, etapa por etapa, com prazos na tela.</p></div>
-      <div class="card" style="--k:var(--c-p)"><h3>👶 Também na pediatria</h3><p>Sepse, CAD, anafilaxia, asma e convulsão em criança, com volumes, vazões e doses calculados pelo peso e teto de adulto.</p></div>
-      <div class="card" style="--k:var(--c-a)"><h3>📝 Registro pronto</h3><p>Cada passo fica com horário e dose. No fim, o texto vai direto para a evolução do paciente.</p></div>
-      <div class="card" style="--k:var(--c-i)"><h3>🛑 Travas de segurança</h3><p>Valores impossíveis são recusados e o app avisa antes de um erro: potássio baixo bloqueia a insulina, janela da trombólise vencida bloqueia o alteplase.</p></div>
-      <div class="card" style="--k:var(--c-g)"><h3>📚 350+ condutas</h3><p>Da emergência à APS, adulto e criança, com sinais de alarme, exames e data de revisão.</p></div>
+      <div class="card" style="--k:var(--c-r)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 5.6a5 5 0 0 0-7.6-.6L12 6.3l-1.2-1.3a5 5 0 0 0-7.6 6.6L12 21l8.8-9.4a5 5 0 0 0 0-6z"/></svg></span>PCR com o próximo passo</h3><p>Cronômetro de ciclos, choque, adrenalina e amiodarona na hora certa (ACLS e PALS), com doses pelo peso na criança e cuidados pós-PCR.</p></div>
+      <div class="card" style="--k:var(--c-e)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>9 protocolos guiados</h3><p>Sepse, CAD, SCA, AVC, anafilaxia, estado de mal epiléptico, asma, hipercalemia e violência sexual, etapa por etapa, com prazos na tela.</p></div>
+      <div class="card" style="--k:var(--c-p)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="2.5"/><path d="M8 21v-5.5L6 12l3.5-2.5h5L18 12l-2 3.5V21M12 15v6"/></svg></span>Também na pediatria</h3><p>Sepse, CAD, anafilaxia, asma e convulsão em criança, com volumes, vazões e doses calculados pelo peso e teto de adulto.</p></div>
+      <div class="card" style="--k:var(--c-a)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L13 13.8l-4 1 1-4z"/></svg></span>Registro pronto</h3><p>Cada passo fica com horário e dose. No fim, o texto vai direto para a evolução do paciente.</p></div>
+      <div class="card" style="--k:var(--c-i)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.2 2.5h7.6l5.7 5.7v7.6l-5.7 5.7H8.2l-5.7-5.7V8.2z"/><path d="M12 8v5M12 16.5v.01"/></svg></span>Travas de segurança</h3><p>Valores impossíveis são recusados e o app avisa antes de um erro: potássio baixo bloqueia a insulina, janela da trombólise vencida bloqueia o alteplase.</p></div>
+      <div class="card" style="--k:var(--c-g)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5"/><path d="M4 19.5A2 2 0 0 0 6 21h14v-4"/></svg></span>350+ condutas</h3><p>Da emergência à APS, adulto e criança, com sinais de alarme, exames e data de revisão.</p></div>
     </div>
   </section>
 
@@ -332,12 +336,12 @@ SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
     <p class="eyebrow">Prescrever com segurança</p>
     <h2>Receita certa, sem abrir bula às 3 da manhã.</h2>
     <div class="grid g3">
-      <div class="card" style="--k:var(--c-p)"><h3>💊 Dose pelo peso</h3><p>Adulto e pediatria, com apresentação, diluição, dose máxima diária e travas de idade.</p></div>
-      <div class="card" style="--k:var(--c-r)"><h3>⚠️ Alergia conferida</h3><p>Informe a alergia uma vez: cada item da receita é conferido, inclusive por classe e reação cruzada.</p></div>
-      <div class="card" style="--k:var(--c-e)"><h3>📋 300+ receitas prontas</h3><p>Por condição, com opções de tratamento. Salve a sua versão e use de novo no próximo plantão.</p></div>
-      <div class="card" style="--k:var(--c-a)"><h3>🔎 Busca que entende</h3><p>“Pielonifrite”, “amoxacilina”: acha mesmo com erro de digitação.</p></div>
-      <div class="card" style="--k:var(--c-i)"><h3>📚 Com referência</h3><p>Cada medicação mostra a fonte: bula ANVISA, diretrizes do MS e das sociedades.</p></div>
-      <div class="card" style="--k:var(--c-g)"><h3>🖨️ Controle especial</h3><p>Medicação controlada vem sinalizada: você sabe na hora que precisa de receita especial.</p></div>
+      <div class="card" style="--k:var(--c-p)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="m8.5 8.5 7 7"/></svg></span>Dose pelo peso</h3><p>Adulto e pediatria, com apresentação, diluição, dose máxima diária e travas de idade.</p></div>
+      <div class="card" style="--k:var(--c-r)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></span>Alergia conferida</h3><p>Informe a alergia uma vez: cada item da receita é conferido, inclusive por classe e reação cruzada.</p></div>
+      <div class="card" style="--k:var(--c-e)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 11h8M8 15h6"/></svg></span>300+ receitas prontas</h3><p>Por condição, com opções de tratamento. Salve a sua versão e use de novo no próximo plantão.</p></div>
+      <div class="card" style="--k:var(--c-a)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>Busca que entende</h3><p>“Pielonifrite”, “amoxacilina”: acha mesmo com erro de digitação.</p></div>
+      <div class="card" style="--k:var(--c-i)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5"/><path d="M4 19.5A2 2 0 0 0 6 21h14v-4"/></svg></span>Com referência</h3><p>Cada medicação mostra a fonte: bula ANVISA, diretrizes do MS e das sociedades.</p></div>
+      <div class="card" style="--k:var(--c-g)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>Controle especial</h3><p>Medicação controlada vem sinalizada: você sabe na hora que precisa de receita especial.</p></div>
     </div>
   </section>
 
@@ -345,9 +349,9 @@ SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
     <p class="eyebrow">Inteligência artificial que ajuda</p>
     <h2>Um segundo olhar quando você está sozinho.</h2>
     <div class="grid g3">
-      <div class="card" style="--k:var(--accent)"><h3>✨ Melhore esta evolução</h3><p>A IA reescreve em linguagem técnica de prontuário, sem inventar dado que você não registrou.</p></div>
-      <div class="card" style="--k:var(--c-a)"><h3>🎓 Tutor por especialidade</h3><p>“Olhar da neurologia”, “olhar da endocrinologia”: alertas, o que examinar, o que pedir, diferenciais e o que estudar sobre o caso.</p></div>
-      <div class="card" style="--k:var(--c-i)"><h3>🧭 Hipóteses com IA</h3><p>A IA lê a consulta inteira e sugere hipóteses com o que fala a favor, o que falta e o que pedir para confirmar. Você escolhe as que entram.</p></div>
+      <div class="card" style="--k:var(--accent)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></svg></span>Melhore esta evolução</h3><p>A IA reescreve em linguagem técnica de prontuário, sem inventar dado que você não registrou.</p></div>
+      <div class="card" style="--k:var(--c-a)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>Tutor por especialidade</h3><p>“Olhar da neurologia”, “olhar da endocrinologia”: alertas, o que examinar, o que pedir, diferenciais e o que estudar sobre o caso.</p></div>
+      <div class="card" style="--k:var(--c-i)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>Hipóteses com IA</h3><p>A IA lê a consulta inteira e sugere hipóteses com o que fala a favor, o que falta e o que pedir para confirmar. Você escolhe as que entram.</p></div>
     </div>
     <p class="nota">A IA sugere e você decide. Ela é ferramenta de apoio e não substitui o seu julgamento clínico.</p>
   </section>
@@ -356,9 +360,9 @@ SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
     <p class="eyebrow">Feito para o plantão de verdade</p>
     <h2>Confiável onde a internet não chega.</h2>
     <div class="grid g3">
-      <div class="card" style="--k:var(--c-p)"><h3>📶 Funciona offline</h3><p>Abriu uma vez com internet, o app fica no celular. Doses, receitas e condutas funcionam sem sinal.</p></div>
-      <div class="card" style="--k:var(--c-e)"><h3>📱 Instala como app</h3><p>No Android e no iPhone, direto do navegador, sem loja. E abre no computador com a mesma conta.</p></div>
-      <div class="card" style="--k:var(--c-g)"><h3>🔒 Feito com a LGPD em mente</h3><p>Use só leito e iniciais. Cada paciente fica visível só para você e para quem está na mesma pasta.</p></div>
+      <div class="card" style="--k:var(--c-p)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>Funciona offline</h3><p>Abriu uma vez com internet, o app fica no celular. Doses, receitas e condutas funcionam sem sinal.</p></div>
+      <div class="card" style="--k:var(--c-e)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>Instala como app</h3><p>No Android e no iPhone, direto do navegador, sem loja. E abre no computador com a mesma conta.</p></div>
+      <div class="card" style="--k:var(--c-g)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>Feito com a LGPD em mente</h3><p>Use só leito e iniciais. Cada paciente fica visível só para você e para quem está na mesma pasta.</p></div>
     </div>
   </section>
 
@@ -367,9 +371,9 @@ SINAIS: 10:42 PA 180x100 · Glasgow 13 · glic 112</div>
     <h2>Do primeiro paciente da faculdade ao décimo ano de carreira.</h2>
     <div class="quem"><span>Estudantes do ciclo básico</span><span>Clínicas-escola e ambulatórios de ensino</span><span>Internos</span><span>Recém-formados</span><span>Plantonistas de UPA e PS</span><span>UTI e enfermaria</span><span>Médicos de família e UBS</span><span>SAMU e remoção</span><span>Pediatria</span></div>
     <div class="grid g3" style="margin-top:18px">
-      <div class="card" style="--k:var(--c-a)"><h3>🩺 Primeira consulta sem branco</h3><p>Na clínica-escola, a anamnese de clicar mostra o roteiro inteiro: queixa, HMA, antecedentes, hábitos, exame por aparelho. Nada fica esquecido na frente do preceptor.</p></div>
-      <div class="card" style="--k:var(--c-i)"><h3>🧭 Raciocínio com o porquê</h3><p>Hipóteses com o que fala a favor e o que falta, e o tutor por especialidade apontando o que examinar, o que pedir e o que estudar sobre o caso.</p></div>
-      <div class="card" style="--k:var(--c-p)"><h3>📄 Caso pronto para apresentar</h3><p>No fim, a consulta organizada em texto de prontuário, com receita e pedidos de exame no formato que o preceptor assina.</p></div>
+      <div class="card" style="--k:var(--c-a)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3H5v5a4 4 0 0 0 8 0V3h-1"/><path d="M9 12v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10" r="2"/></svg></span>Primeira consulta sem branco</h3><p>Na clínica-escola, a anamnese de clicar mostra o roteiro inteiro: queixa, HMA, antecedentes, hábitos, exame por aparelho. Nada fica esquecido na frente do preceptor.</p></div>
+      <div class="card" style="--k:var(--c-i)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>Raciocínio com o porquê</h3><p>Hipóteses com o que fala a favor e o que falta, e o tutor por especialidade apontando o que examinar, o que pedir e o que estudar sobre o caso.</p></div>
+      <div class="card" style="--k:var(--c-p)"><h3><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>Caso pronto para apresentar</h3><p>No fim, a consulta organizada em texto de prontuário, com receita e pedidos de exame no formato que o preceptor assina.</p></div>
     </div>
   </section>
 
