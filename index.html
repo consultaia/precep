@@ -109,6 +109,10 @@ form{display:flex;flex-direction:column;gap:12px}
 .plano{position:relative;text-align:left;border:2px solid var(--line);background:var(--surface,transparent);color:inherit;border-radius:14px;padding:12px;cursor:pointer;font:inherit}
 .plano[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .plano b{display:block;font-size:15px}.plano .pv{display:block;font-family:var(--f-num);font-weight:700;font-size:30px;line-height:1.1}.plano small{display:block;font-size:12.5px;color:var(--muted)}
+.pgforma{margin:12px 0 0}.pgforma .segt{margin:6px 0 0}
+#pgCartao{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.assbox{margin-top:14px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.assbox b{font-size:15px}.assbox .miudo{margin:0}
 .plano .selo{position:absolute;top:-10px;right:10px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
 .centro{text-align:center}
 
@@ -187,7 +191,7 @@ tr:last-child td{border-bottom:0}
     <div class="f"><label for="cSenha">Senha (mín. 6)</label><input id="cSenha" type="password" required minlength="6" autocomplete="new-password"></div>
     <label class="aceite"><input type="checkbox" id="cTermos" required> <span>Li e aceito os <button type="button" class="lnk" id="verTermos">Termos de uso e a Política de privacidade</button>.</span></label>
     <button class="btn" id="bCad">Começar 5 dias grátis</button>
-    <p class="miudo">Depois dos 5 dias grátis: <b>R$ 14,90 por mês</b> ou <b>R$ 69,90 por 6 meses</b>, por Pix. Sem renovação automática.</p>
+    <p class="miudo">Depois dos 5 dias grátis: <b>R$ 14,90 por mês</b> (cartão ou Pix) ou <b>R$ 69,90 por 6 meses</b> (Pix). Nada é cobrado sem você escolher.</p>
     <button type="button" class="btn ghost instalar" data-instalar hidden>📲 Instalar o app no celular</button>
   </form>
   <form id="fEnt" hidden autocomplete="on">
@@ -210,6 +214,13 @@ tr:last-child td{border-bottom:0}
   <div class="preco" id="pgPreco">R$ —<small></small></div>
   <p class="miudo" id="pgSub">Pagamento único por Pix. Liberação automática em segundos.</p>
   <div id="pgPlanos" class="planos" role="group" aria-label="Escolha o plano" hidden></div>
+  <div id="pgForma" class="pgforma" hidden><span class="miudo">Forma de pagamento</span>
+    <div class="segt" role="group" aria-label="Forma de pagamento"><button type="button" data-forma="cartao" aria-pressed="true">Cartão · renova sozinho</button><button type="button" data-forma="pix" aria-pressed="false">Pix</button></div></div>
+  <div id="pgCartao" hidden>
+    <div class="f"><label for="pgEmailMP">E-mail da sua conta Mercado Pago</label><input id="pgEmailMP" type="email" autocomplete="email" inputmode="email"></div>
+    <p class="miudo" style="margin:0">Cobrança de R$ 14,90 hoje e a cada mês no cartão, pelo Mercado Pago. Cancele quando quiser, em Minha conta; o acesso pago vai até o fim do mês.</p>
+  </div>
+  <div id="pgAss" class="assbox" hidden></div>
   <div id="pgInicio" class="linha" style="margin-top:14px">
     <button class="btn" id="bPix" style="flex:1">Gerar Pix</button>
   </div>
@@ -302,12 +313,14 @@ function copiar(txt,el,campo){
 function rede(err){var m=String(err&&(err.message||err)||'');return !navigator.onLine||/fetch|network|Failed|timeout|Load failed/i.test(m)}
 function comTempo(p,ms){return Promise.race([p,new Promise(function(_,r){setTimeout(function(){r(new Error('timeout'))},ms)})])}
 
-/* origem do link (?r=...) guardada até o cadastro */
+/* origem do link (?r=...) guardada até o cadastro; ?assinatura=1 é a volta do checkout do Mercado Pago */
+var S0voltaAss=false;
+try{if(new URLSearchParams(location.search).get('assinatura')){S0voltaAss=true;history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 try{var r=new URLSearchParams(location.search).get('r');if(r){lsSet('precep_ref',r.slice(0,60));history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 
 var sb=null;
 try{sb=window.supabase.createClient(CFG.SB_URL,CFG.SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'precep-auth'}})}catch(e){}
-var S={perfil:null,montado:false,offset:0,pixId:null,poll:null,cfg:null,filtro:'todos'};
+var S={perfil:null,montado:false,offset:0,pixId:null,poll:null,cfg:null,filtro:'todos',voltaAss:S0voltaAss};
 
 /* ---------------- boot ---------------- */
 async function boot(){
@@ -332,6 +345,7 @@ async function boot(){
   var p=res.data;S.perfil=p;S.offset=Date.parse(p.agora)-Date.now();
   window.precepSB=sb;window.precepUser={id:sess.user.id,email:sess.user.email,nome:p.nome||'',admin:!!p.admin};
   if(p.admin&&location.hash==='#admin')return abrirAdmin();
+  if(S.voltaAss&&!p.admin){lsDel('precep_ass_ida');return abrirPagar(p,true)}
   if(p.admin||(p.acesso_ate&&Date.parse(p.acesso_ate)>Date.parse(p.agora)))return carregarConteudo(p);
   lsDel('precep_cache');
   return abrirPagar(p);
@@ -423,7 +437,7 @@ function abrirConta(){
   var d=document.createElement('div');d.className='sheet';
   d.innerHTML='<div role="dialog" aria-label="Minha conta"><h3>'+esc(p.nome||'Minha conta')+'</h3><div class="miudo">'+esc(p.email||'')+'</div>'+
     (p.admin?'<div class="msg ok">Administrador</div>':'<div class="msg">'+st+(p.status==='expirado'?' em ':' até ')+'<b>'+fmtData(p.acesso_ate)+'</b></div>')+
-    (p.admin?'<button class="btn" data-a="admin">Painel do administrador</button>':(p.status!=='pago'?'<button class="btn" data-a="pagar">Assinar por Pix</button>':'<button class="btn ghost" data-a="pagar">Renovar antecipado</button>'))+
+    (p.admin?'<button class="btn" data-a="admin">Painel do administrador</button>':'<div id="contaAss"></div>'+(p.status!=='pago'?'<button class="btn" data-a="pagar">Assinar</button>':'<button class="btn ghost" data-a="pagar" id="contaRenovar">Renovar antecipado</button>'))+
     '<div class="miudo" style="margin-top:12px">Aparência</div><div class="segt" role="group" aria-label="Tema">'+[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(function(x){return '<button data-tema="'+x[0]+'" aria-pressed="'+(temaAtual()===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
     '<div class="miudo" style="margin-top:12px">Usar no computador</div><div class="link-pc"><input id="linkApp" readonly value="'+esc(linkApp())+'" aria-label="Endereço do PrecepDoc"><button class="btn sm" data-a="copiarlink">Copiar</button></div>'+
     '<div class="miudo" style="margin:4px 0 8px">Abra esse endereço no navegador do computador e entre com o mesmo e-mail e senha.</div>'+
@@ -433,12 +447,18 @@ function abrirConta(){
     var tm=e.target.dataset&&e.target.dataset.tema;if(tm){aplicarTema(tm);Array.prototype.forEach.call(d.querySelectorAll('[data-tema]'),function(x){x.setAttribute('aria-pressed',x.dataset.tema===tm)});return}
     if(a==='admin'){d.remove();location.hash='admin';abrirAdmin()}
     if(a==='pagar'){d.remove();abrirPagar(S.perfil,true)}
+    if(a==='asscancelar'){window.precepAssCancelar().then(function(ok){if(ok){d.remove();abrirConta()}})}
     if(a==='sair'){d.remove();sair()}
     if(a==='instalar'){d.remove();window.precepInstalar()}
     if(a==='copiarlink'){var li=$('linkApp');li.select();copiar(linkApp(),e.target,li)}
     if(a==='enviarlink'){try{navigator.share({title:'PrecepDoc',text:'PrecepDoc: entre com o mesmo e-mail e senha.',url:linkApp()}).catch(function(){})}catch(_){}}};
   var li0=d.querySelector('#linkApp');if(li0)li0.onfocus=function(){this.select()};
   abrirSheet(d);
+  var ca=d.querySelector('#contaAss');
+  if(ca&&S.cfg!==false){(async function(){try{if(!S.cfg)S.cfg=await api('/config')}catch(e){return}if(!S.cfg.cartao)return;
+    var a=null;try{a=await api('/assinatura')}catch(e){return}S.ass=a;S.assAtiva=a.status==='authorized';var t=assTxt(a);if(!t||a.status==='pending'||!document.body.contains(d))return;
+    ca.innerHTML='<div class="assbox" style="margin:10px 0">'+t+(a.status!=='cancelled'?'<button class="lnk" data-a="asscancelar" style="align-self:flex-start;padding:6px 0;min-height:0">Cancelar renovação automática</button>':'')+'</div>';
+    var rn=d.querySelector('#contaRenovar');if(rn&&S.assAtiva)rn.hidden=true})()}
 }
 function linkApp(){return (location.origin+location.pathname).replace(/index\.html$/,'')}
 async function sair(){
@@ -505,17 +525,58 @@ function planosDesenha(){var ps=(S.cfg&&S.cfg.planos)||[],box=$('pgPlanos');
     box.hidden=false;box.querySelectorAll('[data-plano]').forEach(function(b){b.onclick=function(){if(S.pixId)return;S.plano=b.dataset.plano;planosDesenha()}})}
   else box.hidden=true;
   var p=planoSel(),preco=p?p.preco:S.cfg.preco,m=p?p.meses:S.cfg.meses;
-  $('pgPreco').innerHTML=reais(preco)+'<small>por '+mesesTxt(m)+'</small>';$('bPix').textContent='Gerar Pix de '+reais(preco)}
+  var podeCartao=!!(S.cfg&&S.cfg.cartao&&p&&p.meses===1&&!S.pixId&&!S.assAtiva);if(!S.forma)S.forma='cartao';
+  var cartao=podeCartao&&S.forma==='cartao';
+  $('pgForma').hidden=!podeCartao;$('pgCartao').hidden=!cartao;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-forma]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.forma===(cartao?'cartao':'pix')))});
+  if(cartao&&!$('pgEmailMP').value)$('pgEmailMP').value=(window.precepUser&&window.precepUser.email)||'';
+  $('pgPreco').innerHTML=reais(preco)+'<small>'+(cartao?'por mês':'por '+mesesTxt(m))+'</small>';
+  $('pgSub').textContent=cartao?'No cartão de crédito, renova sozinho todo mês. Sem fidelidade.':'Pagamento único por Pix. Liberação automática em segundos.';
+  $('bPix').textContent=cartao?'Assinar com cartão':'Gerar Pix de '+reais(preco)}
+Array.prototype.forEach.call(document.querySelectorAll('[data-forma]'),function(b){b.onclick=function(){S.forma=b.dataset.forma;planosDesenha()}});
+/* assinatura no cartão: situação, confirmação na volta do Mercado Pago e cancelamento */
+function assTxt(a){var st=a&&a.status;
+  if(st==='authorized')return '<b>Assinatura mensal no cartão ativa</b><span class="miudo">'+reais(a.valor)+' por mês'+(a.proxima?' · próxima cobrança em '+fmtDia(a.proxima):'')+'</span>';
+  if(st==='pending')return '<b>Assinatura aguardando confirmação</b><span class="miudo">Se você já concluiu no Mercado Pago, a liberação chega em instantes.</span>';
+  if(st==='paused')return '<b>Assinatura pausada</b><span class="miudo">O Mercado Pago não conseguiu cobrar o cartão. Atualize o cartão no Mercado Pago ou pague por Pix.</span>';
+  return ''}
+async function assChecar(confirmando){
+  if(!(S.cfg&&S.cfg.cartao))return null;var a=null;
+  try{a=await api('/assinatura')}catch(e){return null}
+  S.ass=a;S.assAtiva=a.status==='authorized';
+  if(a.status==='authorized'||a.status==='nenhuma')lsSet('precep_ass',a.status==='authorized'?{t:Date.now()}:null);
+  if(a.liberou_ate){clearInterval(S.assPoll);msg($('pgMsg'),'Assinatura confirmada. Acesso liberado até '+fmtDia(a.liberou_ate)+'.','ok');setTimeout(function(){location.hash='';boot()},1200);return a}
+  var box=$('pgAss');if(box&&!$('vPagar').hidden){var t=assTxt(a);box.innerHTML=t;box.hidden=!t||(a.status==='pending'&&!confirmando);
+    if(S.assAtiva){$('pgPlanos').hidden=true;$('pgForma').hidden=true;$('pgCartao').hidden=true;$('pgInicio').hidden=true;
+      $('pgPreco').innerHTML=reais(a.valor)+'<small>por mês</small>';var ativo=S.perfil&&S.perfil.acesso_ate&&Date.parse(S.perfil.acesso_ate)>agora();
+      $('pgSub').textContent=ativo?'Sua assinatura está em dia. Não precisa pagar nada agora.':'A cobrança deste mês está sendo confirmada pelo Mercado Pago. Pode ficar nesta tela.'}
+    else if(S.cfg)planosDesenha()}
+  return a}
+function assAcompanhar(){clearInterval(S.assPoll);var n=0;msg($('pgMsg'),'Confirmando sua assinatura com o Mercado Pago…','');
+  S.assPoll=setInterval(async function(){if(document.hidden)return;n++;var a=await assChecar(true);if((a&&a.liberou_ate)||n>36){clearInterval(S.assPoll);if(n>36)msg($('pgMsg'),'Ainda não recebemos a confirmação do cartão. Se a cobrança aparecer no Mercado Pago, abra o app de novo em alguns minutos.','')}},5000)}
+async function assinarCartao(b){
+  var em=($('pgEmailMP').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg($('pgMsg'),'Informe o e-mail da sua conta Mercado Pago.','erro');$('pgEmailMP').focus();return}
+  var j=await api('/assinatura',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});
+  if(j.status==='authorized'){S.assAtiva=true;await assChecar(true);return}
+  if(j.init_point){lsSet('precep_ass_ida',{t:Date.now()});b.textContent='Abrindo o Mercado Pago…';location.href=j.init_point}}
+window.precepAssCancelar=async function(){
+  if(!confirm('Cancelar a renovação automática? Seu acesso pago continua até o fim do período já pago.'))return false;
+  try{var j=await api('/assinatura/cancelar',{method:'POST'});S.assAtiva=false;lsSet('precep_ass',null);alert('Assinatura cancelada. Nada mais será cobrado. Acesso até '+fmtDia(j.pago_ate)+'.');return true}
+  catch(e){alert(rede(e)?'Sem conexão. Tente de novo.':e.message);return false}};
 async function abrirPagar(p,podeVoltar){
   ver('vPagar');
   clearInterval(S.poll);S.pixId=null;$('pgPix').hidden=true;$('pgInicio').hidden=false;$('pgAguarda').textContent='Aguardando o pagamento. Pode ficar nesta tela. O Pix vale por 30 min.';msg($('pgMsg'),'');
-  $('bVoltarApp').hidden=!(podeVoltar&&S.montado);
+  $('bVoltarApp').hidden=!(podeVoltar&&(S.montado||(p.acesso_ate&&Date.parse(p.acesso_ate)>agora())));
   $('pgTitulo').textContent=p.status==='teste'?'Libere agora e não perca o acesso.':p.teste_negado?'Este WhatsApp já usou o teste grátis.':p.status==='expirado'&&p.pago_ate?'Seu acesso terminou. Renove para continuar.':p.status==='pago'?'Renove antes: o tempo novo se soma ao que falta.':'Seus 5 dias grátis terminaram.';
+  $('pgAss').hidden=true;clearInterval(S.assPoll);
   try{if(!S.cfg)S.cfg=await api('/config');planosDesenha()}catch(e){}
+  var volta=S.voltaAss||(function(){var x=lsGet('precep_ass_ida');return x&&Date.now()-x.t<30*60e3})();S.voltaAss=false;
+  if(S.cfg&&S.cfg.cartao){var a=await assChecar(volta);if(a&&a.liberou_ate)return;if(volta||(a&&a.status==='authorized'))assAcompanhar()}
   var salvo=lsGet('precep_pix');
   if(salvo&&salvo.id&&Date.now()-salvo.t<25*60e3)mostrarPix(salvo);
 }
 $('bPix').onclick=async function(){var b=this;b.disabled=true;msg($('pgMsg'),'');
+  if(!$('pgCartao').hidden){try{await assinarCartao(b)}catch(e){msg($('pgMsg'),rede(e)?'Sem conexão. Tente de novo.':e.message,'erro')}b.disabled=false;return}
   try{var pl=planoSel();var j=await api('/pix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plano:pl?pl.id:'semestral'})});j.plano=pl?pl.id:null;j.t=Date.now();lsSet('precep_pix',j);mostrarPix(j)}
   catch(e){msg($('pgMsg'),rede(e)?'Sem conexão. Tente de novo.':e.message,'erro')}
   b.disabled=false};
@@ -537,7 +598,7 @@ async function checar(manual){
   }catch(e){if(manual||/conta de novo/.test(e.message||''))msg($('pgMsg'),rede(e)?'Sem conexão para conferir.':e.message,'erro')}
 }
 $('bSairPg').onclick=sair;
-$('bVoltarApp').onclick=function(){clearInterval(S.poll);ver('vApp')};
+$('bVoltarApp').onclick=function(){clearInterval(S.poll);clearInterval(S.assPoll);if(S.montado)ver('vApp');else carregarConteudo(S.perfil)};
 
 /* ---------------- admin ---------------- */
 async function abrirAdmin(){ver('vAdmin');linkRef();await Promise.all([carregarMetricas(),carregarUsuarios()])}
@@ -602,7 +663,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 /* ---------------- termos ---------------- */
 var TERMOS='<h3>Termos de uso</h3>'+
  '<p>O PrecepDoc é uma ferramenta de <b>apoio</b> para profissionais e estudantes da saúde. Doses, modelos de receita, textos de evolução e guias são sugestões baseadas em bulas e diretrizes, e <b>não substituem a avaliação, o julgamento e a responsabilidade do médico</b> que atende o paciente. Confira sempre dose, apresentação, alergias, gestação, função renal e interações antes de prescrever. Estudantes devem usar sob supervisão.</p>'+
- '<p>O acesso é pessoal e intransferível. Após os 5 dias grátis, o acesso é liberado por 1 mês (plano mensal) ou por 6 meses (plano semestral), mediante pagamento por Pix, sem renovação automática. Valores pagos não são reembolsados após o uso, salvo o previsto no Código de Defesa do Consumidor.</p>'+
+ '<p>O acesso é pessoal e intransferível. Após os 5 dias grátis, o acesso é liberado por 1 mês (plano mensal) ou por 6 meses (plano semestral). O pagamento por Pix é único, sem renovação automática. No plano mensal no cartão de crédito, a assinatura é processada pelo Mercado Pago e renova automaticamente a cada mês, no mesmo valor, até que você a cancele em Minha conta; o cancelamento interrompe as cobranças seguintes e o acesso já pago continua até o fim do período. Valores pagos não são reembolsados após o uso, salvo o previsto no Código de Defesa do Consumidor.</p>'+
  '<h3>Privacidade</h3>'+
  '<p><b>Seus dados:</b> nome, e-mail, WhatsApp e categoria, usados para criar a conta, liberar o acesso e falar com você. Para apagar a conta, use o contato abaixo.</p>'+
  '<p><b>Pacientes:</b> registre só leito e iniciais. Você é responsável pelo que salvar.</p>'+
